@@ -38,6 +38,10 @@ public class UserInterface {
         currentOrder = new Order();
 
         while (true) {
+            for (OrderItem item : currentOrder.getItems()) {
+                System.out.println(item.getDescription());
+            }
+
             System.out.println("""
                     (1) Add Pizza
                     (2) Add Drink
