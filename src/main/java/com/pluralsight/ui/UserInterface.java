@@ -150,8 +150,52 @@ public class UserInterface {
 
             boolean extra = promptForYesOrNo("Extra? (Y/N): ");
             pizza.addTopping(new Meat(meat, extra));
-            System.out.println("Added: " + meat);
+            if (extra) {
+                System.out.println("Added: " + meat + " (extra)");
+            } else {
+                System.out.println("Added: " + meat);
+            }
         }
+
+        while (true) {
+            System.out.println("----- Select the cheeses of your Tropi-Pizza! -----");
+
+            System.out.println("""
+                    (1) Mozzarella
+                    (2) Parmesan
+                    (3) Ricotta
+                    (4) Goat Cheese
+                    (5) Feta
+                    (0) Done""");
+
+            command = promptForInt("Enter a command: ");
+            String cheese;
+            if (command == 0) {
+                break;
+            }
+
+            switch (command) {
+                case 1 -> cheese = "mozzarella";
+                case 2 -> cheese = "parmesan";
+                case 3 -> cheese = "ricotta";
+                case 4 -> cheese = "goat cheese";
+                case 5 -> cheese = "feta";
+                default -> {
+                    System.out.println("Invalid cheese, try again.");
+                    continue;
+                }
+            }
+
+            boolean extra = promptForYesOrNo("Extra? (Y/N): ");
+            pizza.addTopping(new Cheese(cheese, extra));
+            if (extra) {
+                System.out.println("Added: " + cheese + " (extra)");
+            } else {
+                System.out.println("Added: " + cheese);
+            }
+        }
+
+        System.out.println("Pizza: " + pizza.getDescription() + " - $" + pizza.getPrice());
     }
 
     private void addDrink() {
