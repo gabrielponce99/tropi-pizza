@@ -1,6 +1,8 @@
 package com.pluralsight.ui;
 
+import com.pluralsight.model.Drink;
 import com.pluralsight.model.Order;
+import com.pluralsight.model.OrderItem;
 
 import java.util.Scanner;
 
@@ -8,7 +10,7 @@ public class UserInterface {
     private Scanner scanner = new Scanner(System.in);
     private Order currentOrder;
 
-    public void runHomeScreen(){
+    public void runHomeScreen() {
         System.out.println("----- Welcome to Tropi-Pizza! -----\n");
 
         while (true) {
@@ -30,7 +32,7 @@ public class UserInterface {
         }
     }
 
-    public void runOrderScreen(){
+    public void runOrderScreen() {
         System.out.println("----- Make your order! -----");
         currentOrder = new Order();
 
@@ -59,19 +61,46 @@ public class UserInterface {
         }
     }
 
-    private void addPizza(){
+    private void addPizza() {
 
     }
 
-    private void addDrink(){
+    private void addDrink() {
+        System.out.println("----- Select the size of your drink -----");
+
+        System.out.println("""
+                (1) Small
+                (2) Medium
+                (3) Large
+                (0) Go Back""");
+
+        int command = promptForInt("Enter a command: ");
+        String size;
+
+        switch (command) {
+            case 1 -> size = "small";
+            case 2 -> size = "medium";
+            case 3 -> size = "large";
+            case 0 -> {
+                return;
+            }
+            default -> {
+                System.out.println("Not a valid size, going back to your order.");
+                return;
+            }
+        }
+
+        String flavor = promptForString("Enter the flavor: ");
+        Drink drink = new Drink(size, flavor);
+        currentOrder.addItem(drink);
+        System.out.println("Added: " + drink.getDescription());
+    }
+
+    private void addGarlicKnots() {
         System.out.println("TODO");
     }
 
-    private void addGarlicKnots(){
-        System.out.println("TODO");
-    }
-
-    private void checkout(){
+    private void checkout() {
         System.out.println("TODO");
     }
 
