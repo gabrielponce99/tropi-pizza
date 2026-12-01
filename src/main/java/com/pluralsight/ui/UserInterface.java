@@ -5,7 +5,7 @@ import com.pluralsight.model.Order;
 import java.util.Scanner;
 
 public class UserInterface {
-    static Scanner scanner = new Scanner(System.in);
+    private Scanner scanner = new Scanner(System.in);
     private Order currentOrder;
 
     public void runHomeScreen(){
@@ -17,9 +17,7 @@ public class UserInterface {
                     (1) New Order
                     (0) Exit""");
 
-            System.out.println("Enter the command: ");
-            int command = scanner.nextInt();
-            scanner.nextLine();
+            int command = promptForInt("Enter the command: ");
 
             switch (command) {
                 case 1 -> runOrderScreen();
@@ -44,9 +42,7 @@ public class UserInterface {
                     (4) Checkout 
                     (0) Cancel Order""");
 
-            System.out.println("Enter the command: ");
-            int command = scanner.nextInt();
-            scanner.nextLine();
+            int command = promptForInt("Enter the command: ");
 
             switch (command) {
                 case 1 -> addPizza();
@@ -79,18 +75,15 @@ public class UserInterface {
         System.out.println("TODO");
     }
 
-    public static int promptForInt(String prompt) {
+    private int promptForInt(String prompt) {
         while (true) {
             System.out.print(prompt);
             try {
-                // return leaves the method, so it leaves the loop too
                 return Integer.parseInt(scanner.nextLine().trim());
             } catch (NumberFormatException e) {
                 System.out.println("Please enter a whole number, like 12.");
             }
         }
     }
-
-
 
 }
