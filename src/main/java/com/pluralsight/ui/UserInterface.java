@@ -116,6 +116,42 @@ public class UserInterface {
 
         Pizza pizza = new Pizza(size, crust);
         System.out.println(pizza.getDescription());
+
+        while (true) {
+            System.out.println("----- Select the meats of your Tropi-Pizza! -----");
+
+            System.out.println("""
+                    (1) Pepperoni
+                    (2) Sausage
+                    (3) Ham
+                    (4) Bacon
+                    (5) Chicken
+                    (6) Meatball
+                    (0) Done""");
+
+            command = promptForInt("Enter a command: ");
+            String meat;
+            if (command == 0) {
+                break;
+            }
+
+            switch (command) {
+                case 1 -> meat = "pepperoni";
+                case 2 -> meat = "sausage";
+                case 3 -> meat = "ham";
+                case 4 -> meat = "bacon";
+                case 5 -> meat = "chicken";
+                case 6 -> meat = "meatball";
+                default -> {
+                    System.out.println("Invalid meat, try again.");
+                    continue;
+                }
+            }
+
+            boolean extra = promptForYesOrNo("Extra? (Y/N): ");
+            pizza.addTopping(new Meat(meat, extra));
+            System.out.println("Added: " + meat);
+        }
     }
 
     private void addDrink() {
@@ -180,6 +216,19 @@ public class UserInterface {
                 System.out.println("Please don't use the | character.");
             } else {
                 return input;
+            }
+        }
+    }
+
+    private boolean promptForYesOrNo(String prompt) {
+        while (true) {
+            String input = promptForString(prompt);
+            if ("y".equalsIgnoreCase(input)) {
+                return true;
+            } else if ("n".equalsIgnoreCase(input)) {
+                return false;
+            } else {
+                System.out.println("Please type Y or N.");
             }
         }
     }
