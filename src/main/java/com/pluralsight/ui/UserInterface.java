@@ -1,9 +1,6 @@
 package com.pluralsight.ui;
 
-import com.pluralsight.model.Drink;
-import com.pluralsight.model.GarlicKnots;
-import com.pluralsight.model.Order;
-import com.pluralsight.model.OrderItem;
+import com.pluralsight.model.*;
 
 import java.util.Scanner;
 
@@ -67,7 +64,58 @@ public class UserInterface {
     }
 
     private void addPizza() {
+        System.out.println("----- Select the crust of your Tropi-Pizza! -----");
 
+        System.out.println("""
+                (1) Thin
+                (2) Regular
+                (3) Thick
+                (4) Cauliflower
+                (0) Back""");
+
+        int command = promptForInt("Enter a command: ");
+        String crust;
+
+        switch (command) {
+            case 1 -> crust = "thin";
+            case 2 -> crust = "regular";
+            case 3 -> crust = "thick";
+            case 4 -> crust = "cauliflower";
+            case 0 -> {
+                return;
+            }
+            default -> {
+                System.out.println("Not a valid crust, going back to your order.");
+                return;
+            }
+        }
+
+        System.out.println("----- Select the size of your Tropi-Pizza! -----");
+
+        System.out.println("""
+                (1) Personal 8"
+                (2) Medium 12"
+                (3) Large 16"
+                (0) Back""");
+
+        command = promptForInt("Enter a command: ");
+        int size;
+
+        switch (command) {
+            case 1 -> size = 8;
+            case 2 -> size = 12;
+            case 3 -> size = 16;
+            case 0 -> {
+                return;
+            }
+            default -> {
+                System.out.println("Not a valid size, going back to your order.");
+                return;
+            }
+        }
+
+        Pizza pizza = new Pizza(size, crust);
+        System.out.println(pizza.getDescription());
     }
 
     private void addDrink() {
