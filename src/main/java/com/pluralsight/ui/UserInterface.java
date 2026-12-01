@@ -60,7 +60,7 @@ public class UserInterface {
     }
 
     private void addPizza(){
-        System.out.println("TODO");
+
     }
 
     private void addDrink(){
@@ -82,6 +82,20 @@ public class UserInterface {
                 return Integer.parseInt(scanner.nextLine().trim());
             } catch (NumberFormatException e) {
                 System.out.println("Please enter a whole number, like 12.");
+            }
+        }
+    }
+
+    private String promptForString(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String input = scanner.nextLine().trim();
+            if (input.isEmpty()) {
+                System.out.println("This can't be blank.");
+            } else if (input.contains("|")) {
+                System.out.println("Please don't use the | character.");
+            } else {
+                return input;
             }
         }
     }
