@@ -270,6 +270,24 @@ public class UserInterface {
             pizza.addTopping(new RegularTopping(sauce, false, "sauce"));
             System.out.println("Added: " + sauce);
         }
+
+        if (promptForYesOrNo("Add red pepper? (Y/N): ")) {
+            pizza.addTopping(new RegularTopping("red pepper", false, "side"));
+            System.out.println("Added: red pepper");
+        } else {
+            System.out.println("No red pepper.");
+        }
+
+        if (promptForYesOrNo("Add parmesan? (Y/N): ")) {
+            pizza.addTopping(new RegularTopping("parmesan (side)", false, "side"));
+            System.out.println("Added: parmesan");
+        } else {
+            System.out.println("No parmesan.");
+        }
+
+        pizza.setStuffedCrust(promptForYesOrNo("Stuffed crust? (Y/N): "));
+
+        currentOrder.addItem(pizza);
     }
 
     private void addDrink() {
