@@ -236,6 +236,40 @@ public class UserInterface {
             System.out.println("Added: " + topping);
         }
 
+        while (true) {
+            System.out.println("----- Select the sauces of your Tropi-Pizza! -----");
+
+            System.out.println("""
+                    (1) Marinara
+                    (2) Alfredo
+                    (3) Pesto
+                    (4) BBQ
+                    (5) Buffalo
+                    (6) Olive Oil
+                    (0) Done""");
+
+            command = promptForInt("Enter a command: ");
+            String sauce;
+            if (command == 0) {
+                break;
+            }
+
+            switch (command) {
+                case 1 -> sauce = "marinara";
+                case 2 -> sauce = "alfredo";
+                case 3 -> sauce = "pesto";
+                case 4 -> sauce = "bbq";
+                case 5 -> sauce = "buffalo";
+                case 6 -> sauce = "olive oil";
+                default -> {
+                    System.out.println("Invalid sauce, try again.");
+                    continue;
+                }
+            }
+
+            pizza.addTopping(new RegularTopping(sauce, false, "sauce"));
+            System.out.println("Added: " + sauce);
+        }
     }
 
     private void addDrink() {
