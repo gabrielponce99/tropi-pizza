@@ -64,58 +64,59 @@ public class UserInterface {
     }
 
     private void addPizza() {
-        System.out.println("----- Select the crust of your Tropi-Pizza! -----");
+        String crust = null;
+        int command;
 
-        System.out.println("""
-                (1) Thin
-                (2) Regular
-                (3) Thick
-                (4) Cauliflower
-                (0) Back""");
+        while (crust == null) {
+            System.out.println("----- Select the crust of your Tropi-Pizza! -----");
 
-        int command = promptForInt("Enter a command: ");
-        String crust;
+            System.out.println("""
+                    (1) Thin
+                    (2) Regular
+                    (3) Thick
+                    (4) Cauliflower
+                    (0) Back""");
 
-        switch (command) {
-            case 1 -> crust = "thin";
-            case 2 -> crust = "regular";
-            case 3 -> crust = "thick";
-            case 4 -> crust = "cauliflower";
-            case 0 -> {
-                return;
-            }
-            default -> {
-                System.out.println("Not a valid crust, going back to your order.");
-                return;
+            command = promptForInt("Enter a command: ");
+
+            switch (command) {
+                case 1 -> crust = "thin";
+                case 2 -> crust = "regular";
+                case 3 -> crust = "thick";
+                case 4 -> crust = "cauliflower";
+                case 0 -> {
+                    return;
+                }
+                default -> System.out.println("Not a valid crust, try again.");
             }
         }
 
-        System.out.println("----- Select the size of your Tropi-Pizza! -----");
+        int size = 0;
 
-        System.out.println("""
-                (1) Personal 8"
-                (2) Medium 12"
-                (3) Large 16"
-                (0) Back""");
+        while (size == 0) {
+            System.out.println("----- Select the size of your Tropi-Pizza! -----");
 
-        command = promptForInt("Enter a command: ");
-        int size;
+            System.out.println("""
+                    (1) Personal 8"
+                    (2) Medium 12"
+                    (3) Large 16"
+                    (0) Back""");
 
-        switch (command) {
-            case 1 -> size = 8;
-            case 2 -> size = 12;
-            case 3 -> size = 16;
-            case 0 -> {
-                return;
-            }
-            default -> {
-                System.out.println("Not a valid size, going back to your order.");
-                return;
+            command = promptForInt("Enter a command: ");
+
+            switch (command) {
+                case 1 -> size = 8;
+                case 2 -> size = 12;
+                case 3 -> size = 16;
+                case 0 -> {
+                    return;
+                }
+                default -> System.out.println("Not a valid size, try again.");
             }
         }
 
         Pizza pizza = new Pizza(size, crust);
-        System.out.println(pizza.getDescription());
+
 
         while (true) {
             System.out.println("----- Select the meats of your Tropi-Pizza! -----");
@@ -280,7 +281,7 @@ public class UserInterface {
 
         if (promptForYesOrNo("Add parmesan? (Y/N): ")) {
             pizza.addTopping(new RegularTopping("parmesan (side)", false, "side"));
-            System.out.println("Added: parmesan");
+            System.out.println("Added: parmesan (side)");
         } else {
             System.out.println("No parmesan.");
         }
@@ -288,30 +289,31 @@ public class UserInterface {
         pizza.setStuffedCrust(promptForYesOrNo("Stuffed crust? (Y/N): "));
 
         currentOrder.addItem(pizza);
+        System.out.println("Added pizza - $" + pizza.getPrice());
     }
 
     private void addDrink() {
-        System.out.println("----- Select the size of your drink -----");
+        String size = null;
 
-        System.out.println("""
-                (1) Small
-                (2) Medium
-                (3) Large
-                (0) Go Back""");
+        while (size == null) {
+            System.out.println("----- Select the size of your drink -----");
 
-        int command = promptForInt("Enter a command: ");
-        String size;
+            System.out.println("""
+                    (1) Small
+                    (2) Medium
+                    (3) Large
+                    (0) Go Back""");
 
-        switch (command) {
-            case 1 -> size = "small";
-            case 2 -> size = "medium";
-            case 3 -> size = "large";
-            case 0 -> {
-                return;
-            }
-            default -> {
-                System.out.println("Not a valid size, going back to your order.");
-                return;
+            int command = promptForInt("Enter a command: ");
+
+            switch (command) {
+                case 1 -> size = "small";
+                case 2 -> size = "medium";
+                case 3 -> size = "large";
+                case 0 -> {
+                    return;
+                }
+                default -> System.out.println("Not a valid size, try again.");
             }
         }
 
