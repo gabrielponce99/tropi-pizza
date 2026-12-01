@@ -1,6 +1,7 @@
 package com.pluralsight.ui;
 
 import com.pluralsight.model.Drink;
+import com.pluralsight.model.GarlicKnots;
 import com.pluralsight.model.Order;
 import com.pluralsight.model.OrderItem;
 
@@ -97,7 +98,9 @@ public class UserInterface {
     }
 
     private void addGarlicKnots() {
-        System.out.println("TODO");
+        GarlicKnots garlicKnots = new GarlicKnots();
+        currentOrder.addItem(garlicKnots);
+        System.out.println("Added: " + garlicKnots.getDescription());
     }
 
     private void checkout() {
