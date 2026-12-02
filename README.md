@@ -1,2 +1,2 @@
 # App Diagram
-![pizza-app-diagram](images/portfolio-diagram.excalidraw.png)
+![pizza-app-diagram](images/tropi-pizza-diagram.png)
