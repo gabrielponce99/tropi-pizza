@@ -53,7 +53,11 @@ public class UserInterface {
                 case 1 -> addPizza();
                 case 2 -> addDrink();
                 case 3 -> addGarlicKnots();
-                case 4 -> checkout();
+                case 4 -> {
+                    if (checkout()) {
+                        return;
+                    }
+                }
                 case 0 -> {
                     currentOrder = null;
                     System.out.println("Order canceled, back to Home Screen.");
@@ -369,8 +373,37 @@ public class UserInterface {
         System.out.println("Added: " + garlicKnots.getDescription());
     }
 
-    private void checkout() {
-        System.out.println("TODO");
+    private boolean checkout() {
+        if (!currentOrder.isValid()) {
+            System.out.println("Your order is empty. Add a pizza, drink or garlic knots first.");
+            return false;
+        }
+
+        System.out.println("----- Checkout -----");
+        System.out.println(currentOrder.getOrderDetails());
+
+        int command;
+        while (true) {
+
+            System.out.println("""
+                    (1) Confirm
+                    (0) Cancel""");
+
+            command = promptForInt("Enter a command: ");
+
+            switch (command) {
+                case 1 -> {
+                    System.out.println("Order confirmed!");
+                    return true;
+                }
+                case 0 -> {
+                    currentOrder = null;
+                    System.out.println("Order canceled, going back to Home Screen.");
+                    return true;
+                }
+                default -> System.out.println("Invalid choice, try again.");
+            }
+        }
     }
 
     private int promptForInt(String prompt) {
