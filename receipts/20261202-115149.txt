@@ -1,0 +1,10 @@
+Order: 2026-12-02T11:50:08.744786900
+12" thick pizza, stuffed crust
+   - pepperoni (extra)
+   - meatball
+   - ricotta
+   - basil
+   - olive oil
+   - marinara - $18.50
+small Dr. Pepper - $2.00
+Total: $20.50

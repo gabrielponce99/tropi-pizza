@@ -1,5 +1,6 @@
 package com.pluralsight.ui;
 
+import com.pluralsight.data.ReceiptWriter;
 import com.pluralsight.model.*;
 
 import java.util.Scanner;
@@ -7,6 +8,7 @@ import java.util.Scanner;
 public class UserInterface {
     private Scanner scanner = new Scanner(System.in);
     private Order currentOrder;
+    private ReceiptWriter receiptWriter = new ReceiptWriter();
 
     public void runHomeScreen() {
         System.out.println("----- Welcome to Tropi-Pizza! -----\n");
@@ -393,6 +395,7 @@ public class UserInterface {
 
             switch (command) {
                 case 1 -> {
+                    receiptWriter.saveReceipt(currentOrder);
                     System.out.println("Order confirmed!");
                     return true;
                 }
