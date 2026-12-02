@@ -9,6 +9,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class ReceiptWriter {
+    private static final String FOLDER = "receipts/";
 
     private String buildFileName() {
         LocalDateTime now = LocalDateTime.now();
@@ -17,7 +18,7 @@ public class ReceiptWriter {
 
         String currentDate = now.format(formatter);
 
-        return "receipts/" + currentDate + ".txt";
+        return FOLDER + currentDate + ".txt";
     }
 
     public void saveReceipt(Order order) {
