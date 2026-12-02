@@ -38,7 +38,7 @@ public class UserInterface {
 
         while (true) {
             for (OrderItem item : currentOrder.getItems()) {
-                System.out.println(item.getDescription() + " - $" + item.getPrice());
+                System.out.println(item.getDescription() + "\n   Price: $" + item.getPrice());
             }
             System.out.println("Total: $" + currentOrder.getTotal());
 
@@ -46,7 +46,7 @@ public class UserInterface {
                     (1) Add Pizza
                     (2) Add Drink
                     (3) Add Garlic Knots
-                    (4) Checkout 
+                    (4) Checkout
                     (0) Cancel Order""");
 
             int command = promptForInt("Enter the command: ");

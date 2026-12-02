@@ -2,6 +2,7 @@ package com.pluralsight.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -40,10 +41,11 @@ public class Order {
     }
 
     public String getOrderDetails() {
-        String orderDetails = "Order: " + orderDateTime;
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy hh:mm a");
+        String orderDetails = "Order: " + orderDateTime.format(formatter);
 
         for (OrderItem item : items) {
-            orderDetails += "\n" + item.getDescription() + " - $" + item.getPrice();
+            orderDetails += "\n" + item.getDescription() + "\n   Price: $" + item.getPrice();
         }
         orderDetails += "\n" + "Total: $" + getTotal();
         return orderDetails;

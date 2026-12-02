@@ -89,16 +89,19 @@ public class Pizza implements OrderItem {
 
     @Override
     public String getDescription() {
-        String description = size + "\" " + crust + " pizza";
+        String description = size + "\" " + crust + " pizza" + " - $" + getBasePrice();
 
         if (stuffedCrust) {
-            description += ", stuffed crust";
+            description += "\nwith stuffed crust";
         }
 
         for (Topping topping : toppings) {
-            description += "\n   - " + topping.getName();
             if (topping.isExtra()) {
-                description += " (extra)";
+                description += "\n * Add extra " + topping.getName() + " - $" + topping.getPrice(size);
+            } else if (topping.getPrice(size).compareTo(BigDecimal.ZERO) == 0) {
+                description += "\n - " + topping.getName() + " (free)";
+            } else {
+                description += "\n - " + topping.getName() + " - $" + topping.getPrice(size);
             }
         }
         return description;
