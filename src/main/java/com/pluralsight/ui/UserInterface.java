@@ -304,8 +304,7 @@ public class UserInterface {
             }
         }
 
-        Pizza pizza = new Pizza(size, crust);
-        return pizza;
+        return new Pizza(size, crust);
     }
 
     private String chooseCrust() {
