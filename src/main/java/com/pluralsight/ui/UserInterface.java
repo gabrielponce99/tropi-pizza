@@ -36,8 +36,9 @@ public class UserInterface {
 
         while (true) {
             for (OrderItem item : currentOrder.getItems()) {
-                System.out.println(item.getDescription());
+                System.out.println(item.getDescription() + " - $" + item.getPrice());
             }
+            System.out.println("Total: $" + currentOrder.getTotal());
 
             System.out.println("""
                     (1) Add Pizza
@@ -66,7 +67,6 @@ public class UserInterface {
     private void addPizza() {
         String crust = chooseCrust();
         if (crust == null) return;
-        int command;
 
         Pizza pizza = choosePizzaSize(crust);
         if (pizza == null) return;
