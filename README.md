@@ -20,6 +20,7 @@ and get a detailed receipt with each price and the total.
 1. Clone the repository and open it in IntelliJ
 2. Run `[App].java`
 3. The app will display the Home Screen that will ask you to prompt a command. The commands are:
+
 ![home-screen.png](images/home-screen.png)
 
 The app will show 2 options, `0` will end the app and `1` will lead you to the Order Screen.
