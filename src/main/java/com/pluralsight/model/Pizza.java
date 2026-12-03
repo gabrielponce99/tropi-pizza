@@ -97,7 +97,7 @@ public class Pizza implements OrderItem {
 
         for (Topping topping : toppings) {
             if (topping.isExtra()) {
-                description += "\n * Add extra " + topping.getName() + " - $" + topping.getPrice(size);
+                description += "\n - " + topping.getName() + " + (extra) - $" + topping.getPrice(size);
             } else if (topping.getPrice(size).compareTo(BigDecimal.ZERO) == 0) {
                 description += "\n - " + topping.getName() + " (free)";
             } else {
