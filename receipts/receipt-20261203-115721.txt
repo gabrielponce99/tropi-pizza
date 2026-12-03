@@ -1,0 +1,8 @@
+Order: 12/03/2026 11:50 AM
+8" thin pizza - $8.50
+ - pepperoni - $1.00
+ - sausage - $1.00
+ - red pepper (free)
+ - parmesan (side) (free)
+   Price: $10.50
+Total: $10.50

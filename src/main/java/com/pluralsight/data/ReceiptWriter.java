@@ -18,7 +18,7 @@ public class ReceiptWriter {
 
         String currentDate = now.format(formatter);
 
-        return FOLDER + currentDate + ".txt";
+        return FOLDER + "receipt-" + currentDate + ".txt";
     }
 
     public void saveReceipt(Order order) {
