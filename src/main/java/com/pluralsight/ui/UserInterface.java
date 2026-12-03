@@ -159,46 +159,15 @@ public class UserInterface {
     }
 
     private void chooseToppings(Pizza pizza) {
-        int command;
         while (true) {
-            System.out.println("----- Select the toppings of your Tropi-Pizza! -----");
+            String toppings = chooseFromList("toppings", TOPPINGS);
 
-            System.out.println("""
-                    (1) Onions
-                    (2) Mushrooms
-                    (3) Bell Peppers
-                    (4) Olives
-                    (5) Tomatoes
-                    (6) Spinach
-                    (7) Basil
-                    (8) Pineapple
-                    (9) Anchovies
-                    (0) Done""");
-
-            command = promptForInt("Enter a command: ");
-            String topping;
-            if (command == 0) {
+            if (toppings == null) {
                 break;
             }
 
-            switch (command) {
-                case 1 -> topping = "onions";
-                case 2 -> topping = "mushrooms";
-                case 3 -> topping = "bell peppers";
-                case 4 -> topping = "olives";
-                case 5 -> topping = "tomatoes";
-                case 6 -> topping = "spinach";
-                case 7 -> topping = "basil";
-                case 8 -> topping = "pineapple";
-                case 9 -> topping = "anchovies";
-                default -> {
-                    System.out.println("Invalid topping, try again.");
-                    continue;
-                }
-            }
-
-            pizza.addTopping(new RegularTopping(topping, false, "regular"));
-            System.out.println("Added: " + topping);
+            pizza.addTopping(new RegularTopping(toppings, false, "regular"));
+            System.out.println("Added: " + toppings);
         }
     }
 
