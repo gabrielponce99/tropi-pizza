@@ -203,34 +203,11 @@ public class UserInterface {
     }
 
     private void chooseCheeses(Pizza pizza) {
-        int command;
         while (true) {
-            System.out.println("----- Select the cheeses of your Tropi-Pizza! -----");
+            String cheese = chooseFromList("cheese", CHEESES);
 
-            System.out.println("""
-                    (1) Mozzarella
-                    (2) Parmesan
-                    (3) Ricotta
-                    (4) Goat Cheese
-                    (5) Feta
-                    (0) Done""");
-
-            command = promptForInt("Enter a command: ");
-            String cheese;
-            if (command == 0) {
+            if (cheese == null) {
                 break;
-            }
-
-            switch (command) {
-                case 1 -> cheese = "mozzarella";
-                case 2 -> cheese = "parmesan";
-                case 3 -> cheese = "ricotta";
-                case 4 -> cheese = "goat cheese";
-                case 5 -> cheese = "feta";
-                default -> {
-                    System.out.println("Invalid cheese, try again.");
-                    continue;
-                }
             }
 
             boolean extra = promptForYesOrNo("Extra? (Y/N): ");
