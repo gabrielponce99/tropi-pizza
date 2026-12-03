@@ -3,9 +3,16 @@ package com.pluralsight.ui;
 import com.pluralsight.data.ReceiptWriter;
 import com.pluralsight.model.*;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class UserInterface {
+    private static final List<String> MEATS = List.of("pepperoni", "sausage", "ham", "bacon", "chicken", "meatball");
+    private static final List<String> CHEESES = List.of("mozzarella", "parmesan", "ricotta", "goat cheese", "feta");
+    private static final List<String> TOPPINGS = List.of("onions", "mushrooms", "bell peppers", "olives", "tomatoes",
+            "spinach", "basil", "pineapple", "anchovies");
+    private static final List<String> SAUCES = List.of("marinara", "alfredo", "pesto", "bbq", "buffalo", "olive oil");
     private Scanner scanner = new Scanner(System.in);
     private Order currentOrder;
     private ReceiptWriter receiptWriter = new ReceiptWriter();
@@ -237,36 +244,11 @@ public class UserInterface {
     }
 
     private void chooseMeats(Pizza pizza) {
-        int command;
         while (true) {
-            System.out.println("----- Select the meats of your Tropi-Pizza! -----");
+            String meat = chooseFromList("meat", MEATS);
 
-            System.out.println("""
-                    (1) Pepperoni
-                    (2) Sausage
-                    (3) Ham
-                    (4) Bacon
-                    (5) Chicken
-                    (6) Meatball
-                    (0) Done""");
-
-            command = promptForInt("Enter a command: ");
-            String meat;
-            if (command == 0) {
+            if (meat == null) {
                 break;
-            }
-
-            switch (command) {
-                case 1 -> meat = "pepperoni";
-                case 2 -> meat = "sausage";
-                case 3 -> meat = "ham";
-                case 4 -> meat = "bacon";
-                case 5 -> meat = "chicken";
-                case 6 -> meat = "meatball";
-                default -> {
-                    System.out.println("Invalid meat, try again.");
-                    continue;
-                }
             }
 
             boolean extra = promptForYesOrNo("Extra? (Y/N): ");
@@ -442,6 +424,28 @@ public class UserInterface {
                 return false;
             } else {
                 System.out.println("Please type Y or N.");
+            }
+        }
+    }
+
+    private String chooseFromList(String title, List<String> options) {
+        while (true) {
+            System.out.println("----- Select the " + title + " of your Tropi-Pizza! -----");
+
+            for (int i = 0; i < options.size(); i++) {
+                System.out.println("(" + (i + 1) + ") " + options.get(i));
+            }
+
+            System.out.println("(0) Done");
+
+            int choice = promptForInt("Enter a command: ");
+
+            if (choice == 0) {
+                return null;
+            } else if (choice >= 1 && choice <= options.size()) {
+                return options.get(choice - 1);
+            } else {
+                System.out.println("Invalid choice, try again.");
             }
         }
     }
