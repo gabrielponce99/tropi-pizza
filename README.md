@@ -122,5 +122,39 @@ If your order is empty, checkout shows a message and keeps you on the Order Scre
 
 ![exit-app.png](images/exit-app.png)
 
+## Interesting Code
+
+Before, I had four methods with the same 40-line loop; only the names changed. If I wanted to change how a menu looks, 
+I had to change it in four places. Now the menu logic lives in one place, and each choose… method only does its own job: meats and cheeses ask "Extra?", toppings and sauces don't.
+
+```java
+private String chooseFromList(String title, List<String> options) {
+    while (true) {
+        System.out.println("----- Select the " + title + " of your Tropi-Pizza! -----");
+
+        for (int i = 0; i < options.size(); i++) {
+            System.out.println("(" + (i + 1) + ") " + options.get(i));
+        }
+
+        System.out.println("(0) Done");
+
+        int choice = promptForInt("Enter a command: ");
+
+        if (choice == 0) {
+            return null;
+        } else if (choice >= 1 && choice <= options.size()) {
+            return options.get(choice - 1);
+        } else {
+            System.out.println("Invalid choice, try again.");
+        }
+    }
+}
+```
+
 ## App Diagram
 ![tropi-pizza-diagram.png](images/tropi-pizza-diagram.png)
+
+## Author
+Gabriel Ponce, Year Up Java Academy
+
+https://www.linkedin.com/in/gabriel-m-ponce/
