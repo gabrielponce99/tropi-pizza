@@ -17,121 +17,110 @@ and get a detailed receipt with each price and the total.
 
 ## How to run it
 
-1. Clone the repository and open it in IntelliJ
-2. Run `[App].java`
-3. The app will display the Home Screen that will ask you to prompt a command. The commands are:
+1. Clone the repository and open it in IntelliJ.
+2. Run `App.java`.
+3. **Home Screen:** the app shows two options. `1` opens the Order Screen, and `0` exits the app.
 
 ![home-screen.png](images/home-screen.png)
 
-The app will show 2 options, `0` will end the app and `1` will lead you to the Order Screen.
-4. Order Screen:
+4. **Order Screen:** choose `Add Pizza`, `Add Drink`, `Add Garlic Knots`, `Checkout` or `Cancel Order`.
+   The screen also lists the items in your order so far with the running total. A new order is empty,
+   so it shows `Total: $0`. Type `1` to start building a pizza.
 
 ![order-screen.png](images/order-screen.png)
 
-Order Screen displays `Add Pizza`, `Add Drink`, `Add Garlic Knots`, `Checkout` and `Cancel Order`.
-It also shows the total price of the order so far, for now there's no items added to the order so it
-says `Total: $0`. Typing `1` will display the next screen.
-
-5. Select the pizza of your dreams!:
+5. **Build the pizza of your dreams!** First, choose the crust:
 
 ![add-pizza-crust-screen.png](images/add-pizza-crust-screen.png)
 
-You can choose the desired crust and in the next screen you can choose the size of the pizza.
+Then choose the size:
 
 ![add-pizza-size-screen.png](images/add-pizza-size-screen.png)
 
-Notice that both screens has a `(0) Back` option, this option will take you  back to the Order Screen, discarding the
-current order.
+Both screens have a `(0) Back` option. It takes you back to the Order Screen and discards the pizza
+you were building. The rest of your order stays as it was.
 
-If you select any of the following options except for `(0) Back`, the app will take you to the `Meats` Screen:
+After you choose a crust and a size, the **Meats** screen opens:
 
 ![add-pizza-meats-screen.png](images/add-pizza-meats-screen.png)
 
-Choosing any of these ingredients, the app will display a question asking if you would like an extra of the selected ingredient:
+After you pick a meat, the app asks if you want extra:
 
 ![meats-extra-question.png](images/meats-extra-question.png)
 
-This time the app will ask you to type a character, either `y` or `n`, blank spaces, numbers or other characters will be
-invalid, and it will ask you again.
+Type `y` or `n`. Anything else (a blank, a number or another letter) is invalid, and the app asks again.
 
-Typing `y` the app will successfully add the ingredient to your current order displaying this message:
+If you type `y`, the meat is added with `(extra)`:
 
 ![meats-extra-yes.png](images/meats-extra-yes.png)
 
-Otherwise, the output will display the ingredient without the `(extra)`:
+If you type `n`, it's added without it:
 
 ![meats-extra-no.png](images/meats-extra-no.png)
 
-A difference between the last two screens is that `Meats` has a `(0) Done` option, this won't take you
-back to the Order Screen, it will continue your order to the next screen.
+Unlike the crust and size screens, the Meats screen has `(0) Done` instead of `(0) Back`. It doesn't
+take you back to the Order Screen. It moves on to the next step. You can pick as many meats as you
+like, and type `0` when you're done.
 
-Once you're done with the `Meats` ingredient, type `0` (`(0) Done`) to continue to the next screen, it will lead you to the `Cheeses` ingredients screen which it has the
-same features as `Meats` screen.
+Next is the **Cheeses** screen, which works the same way as Meats:
 
 ![add-pizza-cheeses-screen.png](images/add-pizza-cheeses-screen.png)
 
-The next screen displays the `Toppings` you can add, this time the selection will display the same screen so you can add
-more ingredients for your order. Otherwise, you can move on to the next screen typing `0` (`(0) Done`):
+Then the **Toppings** screen. Toppings are free and have no "extra" question. Pick as many as you
+like, and type `0` to move on:
 
 ![add-pizza-toppings-screen.png](images/add-pizza-toppings-screen.png)
 
-`Sauces` screen has the same features just like `Toppings` , to move on, type `0` (`(0) Done`).
+The **Sauces** screen works the same way as Toppings:
 
 ![add-pizza-sauces-screen.png](images/add-pizza-sauces-screen.png)
 
-No sauces on your pizza? Don't worry! type `0` (`(0) Done`) to move on, and it won't be added in your current order, just
-like the previous screens!.
+You don't have to pick anything on these screens. Type `0` right away to skip one.
 
-After you are done with the ingredients, the app will prompt some questions, these items are priceless so it won't charge
-anything on your order.
+Finally, the app asks about the free sides (red pepper and parmesan) and stuffed crust. None of
+these change the price:
 
 ![add-pizza-questions.png](images/add-pizza-questions.png)
 
-Depending on your choices, the app will show a "so far order" describing detailed information of the items you
-selected with the prices, the priceless items will show `(free)` next to the selected items.
+The pizza is added to your order, and you're back on the Order Screen. The order so far shows each
+item with its price, including the price of every topping. Free items show `(free)`:
 
 ![current-order-so-far.png](images/current-order-so-far.png)
 
-After you finish your order, it will take you back to the Order Screen.
-
-6. You can't eat a pizza without a drink or an order of garlic knots! You can also add a drink and 
-garlic knots to your order, if you type `3` garlic knots will be added immediately to your current 
-order, the app will take you back to the Order Screen:
+6. **Add a drink or garlic knots.** Type `3` to add garlic knots. They're added right away, and you
+   stay on the Order Screen:
 
 ![garlic-knots-added.png](images/garlic-knots-added.png)
 
-Type `2` and a Drinks screen will be displayed, the app will ask you for size choice and to type the
-desired drink:
+Type `2` to add a drink. Choose a size, then type the flavor you want:
 
 ![drinks-screen-added.png](images/drinks-screen-added.png)
 
-The app will show you a friendly message like "`Added: medium Sprite`" telling you it's been already added to
-your current order.
+A message like `Added: medium Sprite` confirms it's in your order:
 
 ![so-far-order.png](images/so-far-order.png)
 
-7. Time to pay! Type `4` (`(4) Checkout`) to check out your current order, the app will show you one more time your "so far"
-order and will ask you to confirm or cancel the current order:
+7. **Checkout.** Type `4` to see your full order one more time, then confirm or cancel it:
 
 ![checkout.png](images/checkout.png)
 
-Type `1` (`(1) Confirm`) to confirm your order, the app will make a new receipt.txt in the receipts folder where you can
-see the details of your order and the current date, taking you back to the Home Screen. Otherwise, if you type `0` (`(0) Cancel`), it cancels the order and takes
-you back to the Home Screen.
+Type `1` to confirm. The app saves a receipt in the `receipts` folder, with every item, its price,
+the total and the date and time of the order. The file is named by that date and time
+(for example `20261202-115008.txt`). Then you're back on the Home Screen.
 
 ![order-confirmed.png](images/order-confirmed.png)
 
 ![saved-order-file.png](images/saved-order-file.png)
 
-This is how the app looks like if you cancel the order:
+Type `0` to cancel instead. The app throws the order away and takes you back to the Home Screen:
 
 ![order-canceled.png](images/order-canceled.png)
 
-A friendly message will be displayed and will throw away your current order!
+If your order is empty, checkout shows a message and keeps you on the Order Screen.
 
-8. So you're done? Type `0` (`(0) Exit`) to exit the app!
+8. **Done?** Type `0` on the Home Screen to exit the app.
 
-![exit-app .png](images/exit-app.png)
+![exit-app.png](images/exit-app.png)
 
 ## App Diagram
 ![pizza-app-diagram](images/tropi-pizza-diagram.png)
