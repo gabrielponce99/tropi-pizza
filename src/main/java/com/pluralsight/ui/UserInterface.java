@@ -135,14 +135,14 @@ public class UserInterface {
 
     private void chooseToppings(Pizza pizza) {
         while (true) {
-            String toppings = chooseFromList("toppings", TOPPINGS);
+            String topping = chooseFromList("toppings", TOPPINGS);
 
-            if (toppings == null) {
+            if (topping == null) {
                 break;
             }
 
-            pizza.addTopping(new RegularTopping(toppings, false, "regular"));
-            System.out.println("Added: " + toppings);
+            pizza.addTopping(new RegularTopping(topping, false, "regular"));
+            System.out.println("Added: " + topping);
         }
     }
 

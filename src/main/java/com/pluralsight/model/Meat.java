@@ -3,9 +3,9 @@ package com.pluralsight.model;
 import java.math.BigDecimal;
 
 public class Meat extends Topping {
-    private static final BigDecimal PERSONAL = new BigDecimal("1.00");
-    private static final BigDecimal MEDIUM = new BigDecimal("2.00");
-    private static final BigDecimal LARGE = new BigDecimal("3.00");
+    private static final BigDecimal PERSONAL_PRICE = new BigDecimal("1.00");
+    private static final BigDecimal MEDIUM_PRICE = new BigDecimal("2.00");
+    private static final BigDecimal LARGE_PRICE = new BigDecimal("3.00");
     private static final BigDecimal PERSONAL_EXTRA = new BigDecimal("0.50");
     private static final BigDecimal MEDIUM_EXTRA = new BigDecimal("1.00");
     private static final BigDecimal LARGE_EXTRA = new BigDecimal("1.50");
@@ -20,23 +20,23 @@ public class Meat extends Topping {
         switch (size) {
             case 8 -> {
                 if (!isExtra()) {
-                    return PERSONAL;
+                    return PERSONAL_PRICE;
                 } else {
-                    return PERSONAL.add(PERSONAL_EXTRA);
+                    return PERSONAL_PRICE.add(PERSONAL_EXTRA);
                 }
             }
             case 12 -> {
                 if (!isExtra()) {
-                    return MEDIUM;
+                    return MEDIUM_PRICE;
                 } else {
-                    return MEDIUM.add(MEDIUM_EXTRA);
+                    return MEDIUM_PRICE.add(MEDIUM_EXTRA);
                 }
             }
             case 16 -> {
                 if (!isExtra()) {
-                    return LARGE;
+                    return LARGE_PRICE;
                 } else {
-                    return LARGE.add(LARGE_EXTRA);
+                    return LARGE_PRICE.add(LARGE_EXTRA);
                 }
             }
             default -> throw new IllegalArgumentException("Invalid size: " + size);

@@ -123,4 +123,4 @@ If your order is empty, checkout shows a message and keeps you on the Order Scre
 ![exit-app.png](images/exit-app.png)
 
 ## App Diagram
-![pizza-app-diagram](images/tropi-pizza-diagram.png)
+![tropi-pizza-diagram.png](images/tropi-pizza-diagram.png)

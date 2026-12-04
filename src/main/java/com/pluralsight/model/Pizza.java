@@ -92,7 +92,7 @@ public class Pizza implements OrderItem {
         String description = size + "\" " + crust + " pizza" + " - $" + getBasePrice();
 
         if (stuffedCrust) {
-            description += "\nwith stuffed crust";
+            description += "\n - stuffed crust (free)";
         }
 
         for (Topping topping : toppings) {
